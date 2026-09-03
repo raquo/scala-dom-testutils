@@ -21,7 +21,6 @@ class TestableStyleProp[V](val name: String) {
   private[domtestutils] def nodeStyleIs(expectedValue: String)(node: dom.Node): MaybeError = {
     val actualValue = getStyle(node)
 
-
     if (actualValue == expectedValue) {
       None
     } else {

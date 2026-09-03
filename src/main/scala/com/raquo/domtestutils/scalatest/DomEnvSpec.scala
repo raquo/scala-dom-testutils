@@ -49,4 +49,3 @@ class DomEnvSpec extends AnyFunSpec with EventSimulator with Utils {
     assertResult(expected = 2)(actual = callbackCount)
   }
 }
-

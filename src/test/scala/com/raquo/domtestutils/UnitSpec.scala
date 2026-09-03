@@ -1,25 +1,25 @@
 package com.raquo.domtestutils
 
 import com.raquo.domtestutils.fixtures.{Comment, CompositeKey, GlobalAttr, HtmlAttr, MathMlAttr, Prop, StyleProp, SvgAttr, Tag}
-import com.raquo.domtestutils.matching.{ExpectedNode, RuleImplicits, TestableCompositeKey, TestableGlobalAttr, TestableHtmlAttr, TestableMathMlAttr, TestableHtmlProp, TestableStyleProp, TestableSvgAttr}
+import com.raquo.domtestutils.matching.{ExpectedNode, RuleImplicits, TestableCompositeKey, TestableGlobalAttr, TestableHtmlAttr, TestableHtmlProp, TestableMathMlAttr, TestableStyleProp, TestableSvgAttr}
 import com.raquo.domtestutils.scalatest.Matchers
 import org.scalajs.dom
 import org.scalatest.funspec.AnyFunSpec
 
 class UnitSpec
-  extends AnyFunSpec
-    with Matchers
-    with RuleImplicits[ //
-      Tag[Any],
-      Comment,
-      Prop,
-      GlobalAttr,
-      HtmlAttr,
-      SvgAttr,
-      MathMlAttr,
-      StyleProp,
-      CompositeKey,
-    ] {
+extends AnyFunSpec
+with Matchers
+with RuleImplicits[ //
+  Tag[Any],
+  Comment,
+  Prop,
+  GlobalAttr,
+  HtmlAttr,
+  SvgAttr,
+  MathMlAttr,
+  StyleProp,
+  CompositeKey,
+] {
 
   override implicit def makeTagTestable(tag: Tag[Any]): ExpectedNode = {
     ExpectedNode.element(tag.name)
@@ -59,4 +59,3 @@ class UnitSpec
     })
   }
 }
-

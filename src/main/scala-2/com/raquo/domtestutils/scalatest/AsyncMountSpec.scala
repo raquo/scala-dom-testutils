@@ -8,17 +8,17 @@ import scala.concurrent.ExecutionContext
 import scala.scalajs.concurrent.JSExecutionContext
 
 trait AsyncMountSpec
-  extends AsyncTestSuite
-  with MountOps {
+extends AsyncTestSuite
+with MountOps {
 
-  implicit override def executionContext: ExecutionContext = JSExecutionContext.queue
+  override implicit def executionContext: ExecutionContext = JSExecutionContext.queue
 
   override def doAssert(condition: Boolean, message: String)(implicit prettifier: scalactic.Prettifier, pos: scalactic.source.Position): Unit = {
     assert(condition, message)(prettifier, pos)
   }
 
   override def doFail(message: String)(implicit pos: scalactic.source.Position): Nothing = {
-    fail(message) //(pos)
+    fail(message) // (pos)
   }
 
   /** Note: we use withFixture instead of beforeEach/afterEach because

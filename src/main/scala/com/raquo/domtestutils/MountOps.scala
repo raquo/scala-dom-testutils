@@ -35,8 +35,8 @@ trait MountOps {
   def doAssert(
     condition: Boolean,
     message: String
-  )(
-    implicit prettifier: scalactic.Prettifier,
+  )(implicit
+    prettifier: scalactic.Prettifier,
     pos: scalactic.source.Position,
   ): Unit
 
@@ -63,8 +63,7 @@ trait MountOps {
     actualNode: dom.Node,
     expectedNode: ExpectedNode,
     clue: String = mountedElementClue
-  )(
-    implicit pos: scalactic.source.Position
+  )(implicit pos: scalactic.source.Position
   ): Unit = {
     val errors = expectedNode.checkNode(actualNode, clue)
     if (errors.nonEmpty) {
@@ -79,8 +78,8 @@ trait MountOps {
     */
   def mount(
     node: dom.Node
-  )(
-    implicit prettifier: scalactic.Prettifier,
+  )(implicit
+    prettifier: scalactic.Prettifier,
     pos: scalactic.source.Position
   ): Unit = {
     mount(node, defaultMountedElementClue)(prettifier, pos)
@@ -90,8 +89,8 @@ trait MountOps {
   def mount(
     node: dom.Node,
     clue: String
-  )(
-    implicit prettifier: scalactic.Prettifier,
+  )(implicit
+    prettifier: scalactic.Prettifier,
     pos: scalactic.source.Position
   ): Unit = {
     assertEmptyContainer("mount")(prettifier, pos)
@@ -103,8 +102,8 @@ trait MountOps {
   def mount(
     clue: String,
     node: dom.Node
-  )(
-    implicit prettifier: scalactic.Prettifier,
+  )(implicit
+    prettifier: scalactic.Prettifier,
     pos: scalactic.source.Position
   ): Unit = {
     mount(node, clue)(prettifier, pos)
@@ -113,8 +112,8 @@ trait MountOps {
   /** Remove root node from the DOM */
   def unmount(
     clue: String = "unmount"
-  )(
-    implicit prettifier: scalactic.Prettifier,
+  )(implicit
+    prettifier: scalactic.Prettifier,
     pos: scalactic.source.Position
   ): Unit = {
     assertRootNodeMounted("unmount:" + clue)(prettifier, pos)
@@ -125,8 +124,8 @@ trait MountOps {
   /** Remove all traces of previous tests from the DOM: Unmount the root node and remove the container from the DOM */
   def clearDOM(
     clue: String = "clearDOM"
-  )(
-    implicit prettifier: scalactic.Prettifier,
+  )(implicit
+    prettifier: scalactic.Prettifier,
     pos: scalactic.source.Position
   ): Unit = {
     if (rootNode != null) {
@@ -139,8 +138,8 @@ trait MountOps {
   /** Clear the DOM and create a new container. This should be called before each test. */
   def resetDOM(
     clue: String = "resetDOM"
-  )(
-    implicit prettifier: scalactic.Prettifier,
+  )(implicit
+    prettifier: scalactic.Prettifier,
     pos: scalactic.source.Position
   ): Unit = {
     clearDOM("resetDOM:" + clue)(prettifier, pos)

@@ -5,11 +5,14 @@ import org.scalactic
 import org.scalatest.{Outcome, TestSuite}
 
 trait MountSpec
-  extends TestSuite
-  with MountOps {
+extends TestSuite
+with MountOps {
 
-  override def doAssert(condition: Boolean, message: String)(
-    implicit prettifier: scalactic.Prettifier,
+  override def doAssert(
+    condition: Boolean,
+    message: String
+  )(implicit
+    prettifier: scalactic.Prettifier,
     pos: scalactic.source.Position
   ): Unit = {
     assert(condition, message)(prettifier, pos)

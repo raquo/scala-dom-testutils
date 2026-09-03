@@ -23,41 +23,41 @@ class TestableHtmlAttrSpec extends UnitSpec {
   it("href: standard string attr") {
     val el = dom.document.createElement("a")
 
-    (href nodeAttrIs None) (el) shouldBe None
-    (href nodeAttrIs Some("http://example.com")) (el) shouldBe Some("Attr `href` is missing:\n- Actual:   (no attribute)\n- Expected: \"http://example.com\"\n")
+    (href nodeAttrIs None)(el) shouldBe None
+    (href nodeAttrIs Some("http://example.com"))(el) shouldBe Some("Attr `href` is missing:\n- Actual:   (no attribute)\n- Expected: \"http://example.com\"\n")
 
     setAttr(el, href, "http://example.com")
-    (href nodeAttrIs Some("http://example.com")) (el) shouldBe None
-    (href nodeAttrIs Some("http://expected.com")) (el) shouldBe Some("Attr `href` value is incorrect:\n- Actual:   \"http://example.com\"\n- Expected: \"http://expected.com\"\n")
+    (href nodeAttrIs Some("http://example.com"))(el) shouldBe None
+    (href nodeAttrIs Some("http://expected.com"))(el) shouldBe Some("Attr `href` value is incorrect:\n- Actual:   \"http://example.com\"\n- Expected: \"http://expected.com\"\n")
   }
 
   it("tabIndex: integer attr") {
     val el = dom.document.createElement("a")
 
-    (tabIndex nodeAttrIs None) (el) shouldBe None
-    (tabIndex nodeAttrIs Some(5)) (el) shouldBe Some("Attr `tabindex` is missing:\n- Actual:   (no attribute)\n- Expected: 5\n")
+    (tabIndex nodeAttrIs None)(el) shouldBe None
+    (tabIndex nodeAttrIs Some(5))(el) shouldBe Some("Attr `tabindex` is missing:\n- Actual:   (no attribute)\n- Expected: 5\n")
 
     setAttr(el, tabIndex, 10)
-    (tabIndex nodeAttrIs Some(10)) (el) shouldBe None
-    (tabIndex nodeAttrIs Some(5)) (el) shouldBe Some("Attr `tabindex` value is incorrect:\n- Actual:   10\n- Expected: 5\n")
+    (tabIndex nodeAttrIs Some(10))(el) shouldBe None
+    (tabIndex nodeAttrIs Some(5))(el) shouldBe Some("Attr `tabindex` value is incorrect:\n- Actual:   10\n- Expected: 5\n")
   }
 
   it("disabled: boolean-as-presence (absence is the same as false)") {
     val el = dom.document.createElement("a")
 
-    (disabled nodeAttrIs Some(false)) (el) shouldBe None
-    (disabled nodeAttrIs None) (el) shouldBe None
-    (disabled nodeAttrIs Some(true)) (el) shouldBe Some("Attr `disabled` is missing:\n- Actual:   (no attribute)\n- Expected: true\n")
+    (disabled nodeAttrIs Some(false))(el) shouldBe None
+    (disabled nodeAttrIs None)(el) shouldBe None
+    (disabled nodeAttrIs Some(true))(el) shouldBe Some("Attr `disabled` is missing:\n- Actual:   (no attribute)\n- Expected: true\n")
 
     setAttr(el, disabled, true)
-    (disabled nodeAttrIs Some(true)) (el) shouldBe None
-    (disabled nodeAttrIs Some(false)) (el) shouldBe Some("Attr `disabled` value is incorrect:\n- Actual:   true\n- Expected: false\n")
-    (disabled nodeAttrIs None) (el) shouldBe Some("Attr `disabled` should not be present:\n- Actual:   true\n- Expected: (no attribute)\n")
+    (disabled nodeAttrIs Some(true))(el) shouldBe None
+    (disabled nodeAttrIs Some(false))(el) shouldBe Some("Attr `disabled` value is incorrect:\n- Actual:   true\n- Expected: false\n")
+    (disabled nodeAttrIs None)(el) shouldBe Some("Attr `disabled` should not be present:\n- Actual:   true\n- Expected: (no attribute)\n")
 
     setAttr(el, disabled, false)
-    (disabled nodeAttrIs Some(false)) (el) shouldBe None
-    (disabled nodeAttrIs None) (el) shouldBe None
-    (disabled nodeAttrIs Some(true)) (el) shouldBe Some("Attr `disabled` is missing:\n- Actual:   (no attribute)\n- Expected: true\n")
+    (disabled nodeAttrIs Some(false))(el) shouldBe None
+    (disabled nodeAttrIs None)(el) shouldBe None
+    (disabled nodeAttrIs Some(true))(el) shouldBe Some("Attr `disabled` is missing:\n- Actual:   (no attribute)\n- Expected: true\n")
   }
 
   it("contentEditable: boolean as true/false string attr") {

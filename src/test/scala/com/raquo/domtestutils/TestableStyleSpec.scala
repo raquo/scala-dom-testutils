@@ -25,8 +25,8 @@ class TestableStyleSpec extends UnitSpec {
     val el = dom.document.createElement("div").asInstanceOf[dom.html.Div]
 
     print("------")
-    (backgroundColor nodeStyleIs "") (el) shouldBe None
-    (backgroundColor nodeStyleIs "red") (el) shouldBe Some(
+    (backgroundColor nodeStyleIs "")(el) shouldBe None
+    (backgroundColor nodeStyleIs "red")(el) shouldBe Some(
       s"""|Style `background-color` is missing:
           |- Actual:   (style missing, or empty string)
           |- Expected: "red"
@@ -35,8 +35,8 @@ class TestableStyleSpec extends UnitSpec {
 
     setStyle(el, backgroundColor)("green")
 
-    (backgroundColor nodeStyleIs "green") (el) shouldBe None
-    (backgroundColor nodeStyleIs "red") (el) shouldBe Some(
+    (backgroundColor nodeStyleIs "green")(el) shouldBe None
+    (backgroundColor nodeStyleIs "red")(el) shouldBe Some(
       s"""|Style `background-color` value is incorrect:
           |- Actual:   "green"
           |- Expected: "red"
@@ -47,8 +47,8 @@ class TestableStyleSpec extends UnitSpec {
   it("z-index: int style") {
     val el = dom.document.createElement("div").asInstanceOf[dom.html.Div]
 
-    (zIndex nodeStyleIs "") (el) shouldBe None
-    (zIndex nodeStyleIs "100") (el) shouldBe Some(
+    (zIndex nodeStyleIs "")(el) shouldBe None
+    (zIndex nodeStyleIs "100")(el) shouldBe Some(
       s"""|Style `z-index` is missing:
           |- Actual:   (style missing, or empty string)
           |- Expected: "100"
@@ -57,8 +57,8 @@ class TestableStyleSpec extends UnitSpec {
 
     setStyle(el, zIndex)(100)
 
-    (zIndex nodeStyleIs "100") (el) shouldBe None
-    (zIndex nodeStyleIs "200") (el) shouldBe Some(
+    (zIndex nodeStyleIs "100")(el) shouldBe None
+    (zIndex nodeStyleIs "200")(el) shouldBe Some(
       s"""|Style `z-index` value is incorrect:
           |- Actual:   "100"
           |- Expected: "200"
@@ -66,4 +66,3 @@ class TestableStyleSpec extends UnitSpec {
     )
   }
 }
-

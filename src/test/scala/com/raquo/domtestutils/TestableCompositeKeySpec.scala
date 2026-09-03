@@ -22,12 +22,12 @@ class TestableCompositeKeySpec extends UnitSpec {
   it("cls") {
     val el = dom.document.createElement("span")
 
-    (cls nodeKeyIs None) (el) shouldBe None
-    (cls nodeKeyIs Some("foo")) (el) shouldBe Some("CompositeKey `class` is empty or missing:\n- Actual (raw): null\n- Expected:     \"foo\"\n")
+    (cls nodeKeyIs None)(el) shouldBe None
+    (cls nodeKeyIs Some("foo"))(el) shouldBe Some("CompositeKey `class` is empty or missing:\n- Actual (raw): null\n- Expected:     \"foo\"\n")
 
     appendKey(el, cls, "foo")
-    (cls nodeKeyIs Some("foo")) (el) shouldBe None
-    (cls nodeKeyIs Some("bar")) (el) shouldBe Some("CompositeKey `class` value is incorrect:\n- Actual:   \"foo\"\n- Expected: \"bar\"\n")
+    (cls nodeKeyIs Some("foo"))(el) shouldBe None
+    (cls nodeKeyIs Some("bar"))(el) shouldBe Some("CompositeKey `class` value is incorrect:\n- Actual:   \"foo\"\n- Expected: \"bar\"\n")
   }
 
 }

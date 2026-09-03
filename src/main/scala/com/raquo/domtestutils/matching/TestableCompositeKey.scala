@@ -31,7 +31,8 @@ class TestableCompositeKey(
                 s"""|CompositeKey `${name}` value is incorrect:
                     |- Actual:   ${repr(actualValue)}
                     |- Expected: ${repr(expectedValue)}
-                    |""".stripMargin)
+                    |""".stripMargin
+              )
             }
 
           case (None, Some(expectedValue)) =>
@@ -40,14 +41,16 @@ class TestableCompositeKey(
               s"""|CompositeKey `${name}` is empty or missing:
                   |- Actual (raw): ${repr(rawActualValue)}
                   |- Expected:     ${repr(expectedValue)}
-                  |""".stripMargin)
+                  |""".stripMargin
+            )
 
           case (Some(actualValue), None) =>
             Some(
               s"""|CompositeKey `${name}` should be empty or not present:
                   |- Actual:   ${repr(actualValue)}
                   |- Expected: (empty / not present)
-                  |""".stripMargin)
+                  |""".stripMargin
+            )
 
           case (None, None) =>
             None
@@ -76,4 +79,3 @@ class TestableCompositeKey(
 //    }
   }
 }
-
