@@ -4,6 +4,8 @@ node_modules
 .idea
 .bsp
 
+.buildkit
+
 .DS_Store
 
 package-lock.json
