@@ -1,6 +1,6 @@
 enablePlugins(ScalaJSPlugin)
 
-ThisBuild / buildKitDownloads := Seq(
+ThisBuild / wingnutsDownloads := Seq(
   _.fromGithubTag(
     repo = "raquo/scalafmt-config",
     filePath = ".scalafmt.shared.conf",
@@ -9,9 +9,9 @@ ThisBuild / buildKitDownloads := Seq(
 )
 
 // Auto-increment version for local development
-ThisBuild / version := buildKitDynVer.version.value
+ThisBuild / version := wingnutsDynVer.version.value
 
-ThisBuild / dynver := buildKitDynVer.dynver.value
+ThisBuild / dynver := wingnutsDynVer.dynver.value
 
 scalaVersion := Versions.Scala_2_13
 
@@ -34,3 +34,11 @@ scalacOptions += pointScalaJsSourceMapsToGithub("raquo/scala-dom-testutils").val
 jsEnv := new org.scalajs.jsenv.jsdomnodejs.JSDOMNodeJSEnv()
 
 (Test / parallelExecution) := false
+
+// https://github.com/JetBrains/sbt-ide-settings
+SettingKey[Seq[File]]("ide-excluded-directories").withRank(KeyRanks.Invisible) := Seq(
+  ".claude",
+  ".wingnuts", ".idea", ".metals", ".bloop", ".bsp",
+  "target", "project/target", "project/project/target", "project/project/project/target",
+  "node_modules"
+).map(file)
